@@ -1,3 +1,4 @@
+from app.routers.items import logger
 from fastapi import FastAPI
 from app.routers import items
 from app.config import Settings
@@ -17,11 +18,13 @@ app.include_router(items.router)
 
 @app.get("/")
 def read_root():
+    logger.info("POST /items payload=%s", "Hello, FastAPI!")
     return {"message": "Hello, FastAPI!"}
 
 
 @app.get("/info")
 def get_info():
+    logger.info("POST /items payload=%s", "Getting app info")
     return {
         "app_name": settings.app_name,
         "admin_email": settings.admin_email,
